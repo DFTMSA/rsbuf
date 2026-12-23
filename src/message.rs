@@ -542,13 +542,13 @@ impl InfoMessage for NpcInfoDamage {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.damage);
         buf.p1(self.damage_type);
-        buf.p1(self.current_hitpoints);
-        buf.p1(self.base_hitpoints);
+        buf.p2(self.current_hitpoints);
+        buf.p2(self.base_hitpoints);
     }
 
     #[inline]
     fn test(&self) -> usize {
-        return 4;
+        return 6;
     }
 
     #[inline]
